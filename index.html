@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agência Criativa Web</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header>
+    <div class="container cabecalho-flex">
+        <h1 class="logo">Agência Criativa Web</h1>
+
+        <button class="botao-menu" id="botao-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav>
+            <ul class="menu" id="menu">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#depoimentos">Depoimentos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section id="home" class="banner">
+    <div class="container">
+        <h2>Transformamos ideias em experiências digitais</h2>
+        <p>Design moderno e resultados reais</p>
+    </div>
+</section>
+
+<section id="sobre" class="container revelar">
+    <h2>Sobre Nós</h2>
+    <p>Somos uma agência focada em inovação, criatividade e performance.
+        Nascemos da vontade de fazer a diferença enagregar valor às empresas por meio da tecnologia e do design. 
+        Nossa missão é criar soluções digitais que encantem, engajem e gerem resultados para nossos clientes.
+    </p>
+</section>
+
+<section id="servicos" class="container revelar">
+    <h2>Serviços</h2>
+    <div class="grade">
+        <div class="card"><h3>Design</h3><p>Identidade visual</p></div>
+        <div class="card"><h3>Web</h3><p>Sites responsivos</p></div>
+        <div class="card"><h3>Branding</h3><p>Marcas fortes</p></div>
+        <div class="card"><h3>UX/UI</h3><p>Experiência</p></div>
+    </div>
+</section>
+
+<section class="depoimentos">
+    <div class="container">
+        <h2>Depoimentos</h2>
+
+        <div class="carrossel">
+            <div class="trilho">
+
+                <div class="depoimento">Excelente trabalho<br>- João</div>
+                <div class="depoimento">Muito profissional<br>- Maria</div>
+                <div class="depoimento">Recomendo muito<br>- Carlos</div>
+                <div class="depoimento">Excelente serviço<br>- Ana</div>
+                <div class="depoimento">Altamente recomendável<br>- Paula</div>
+                <div class="depoimento">Ótimo atendimento<br>- Roberto</div>
+                <div class="depoimento">Excelente trabalho<br>- João</div>
+                <div class="depoimento">Muito profissional<br>- Maria</div>
+                <div class="depoimento">Recomendo muito<br>- Carlos</div>
+                <div class="depoimento">Excelente serviço<br>- Ana</div>
+                <div class="depoimento">Altamente recomendável<br>- Paula</div>
+                <div class="depoimento">Ótimo atendimento<br>- Roberto</div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="contato" class="container revelar">
+    <h2>Contato</h2>
+    <div class="contato-grade">
+        <div>
+            <p>Endereço: Rua Exemplo</p>
+            <p>Telefone: 0000-0000</p>
+            <p>Email: contato@email.com</p>
+        </div>
+        <form>
+            <input type="text" placeholder="Nome" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Mensagem" required></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Agência Criativa Web</p>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<script>
+const elementos = document.querySelectorAll('.revelar');
+const observador = new IntersectionObserver(entradas => {
+    entradas.forEach(entrada => {
+        if(entrada.isIntersecting){
+            entrada.target.classList.add('mostrar');
+        }
+    });
+});
+elementos.forEach(el => observador.observe(el));
+
+const botao = document.getElementById('botao-menu');
+const menu = document.getElementById('menu');
+const overlay = document.getElementById('overlay');
+
+botao.addEventListener('click', () => {
+    botao.classList.toggle('ativo');
+    menu.classList.toggle('ativo');
+    overlay.classList.toggle('ativo');
+});
+
+overlay.addEventListener('click', () => {
+    botao.classList.remove('ativo');
+    menu.classList.remove('ativo');
+    overlay.classList.remove('ativo');
+});
+
+document.querySelectorAll('.menu a').forEach(link => {
+    link.addEventListener('click', () => {
+        botao.classList.remove('ativo');
+        menu.classList.remove('ativo');
+        overlay.classList.remove('ativo');
+    });
+});
+</script>
+
+</body>
+</html>
